@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Tutor — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+  <!-- Desmos (interactive graphs). Falls back gracefully if the key/library is unavailable. -->
+  <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey={{ desmos_api_key }}"></script>
+  <!-- Client-side Markdown + sanitiser for streamed answers. -->
+  <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+{% endblock %}
+
+{% block content %}
+{% set user = current_user(request) %}
+<div class="chat" data-chat
+     data-subject="{{ subject.slug }}"
+     data-topic="{{ topic.slug if topic else '' }}"
+     data-signed-in="{{ '1' if user else '0' }}">
+
+  <div class="chat-head">
+    <div>
+      <h1>Ask the tutor</h1>
+      <p class="muted">
+        {% if topic %}Focused on <strong>{{ topic.name }}</strong> · {% endif %}
+        {{ subject.name }} · answers are routed to the right model and checked before you trust them.
+        {% if not user %}<a href="/account">Sign in</a> to save and share chats — not required.{% endif %}
+      </p>
+    </div>
+    <a class="btn btn-sm btn-quiet" href="/learn/{{ subject.slug }}">All topics</a>
+  </div>
+
+  <div class="chat-log" data-chat-log>
+    <div class="msg msg-assistant">
+      <div class="msg-meta">Tutor</div>
+      <div class="msg-body">
+        <p>Hi — ask me anything in {{ subject.name|lower }}. I'll explain the <em>why</em>, show
+        worked examples, prove things where it helps, and graph them when a picture makes it
+        click. If I'm not sure, I'll say so rather than guess.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="suggestions">
+    {% if topic %}
+      <button class="chip" data-suggest="Explain {{ topic.name|lower }} from scratch, with intuition and a worked example.">Explain {{ topic.name|lower }}</button>
+      <button class="chip" data-suggest="Give me a proof or derivation of a key result in {{ topic.name|lower }}.">Show a proof</button>
+      <button class="chip" data-suggest="Where is {{ topic.name|lower }} used in the real world?">Real-world use</button>
+    {% else %}
+      <button class="chip" data-suggest="Graph y = x^2 and its tangent line at x = 1, and explain what the tangent means.">Graph a tangent</button>
+      <button class="chip" data-suggest="Explain the chain rule with intuition, a proof sketch, and an example.">Chain rule</button>
+      <button class="chip" data-suggest="What is Bayes' theorem? Derive it and give a real example.">Bayes' theorem</button>
+    {% endif %}
+  </div>
+
+  <div class="attach-row" data-attach-list hidden></div>
+
+  <form class="chat-form" data-chat-form>
+    <label class="btn btn-quiet attach-btn" title="Attach images, PDFs, or text files">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 11.5l-8.5 8.5a5 5 0 0 1-7-7l9-9a3.5 3.5 0 0 1 5 5l-9 9a2 2 0 0 1-3-3l8.5-8.5"/>
+      </svg>
+      <span class="sr-only">Attach a file</span>
+      <input type="file" data-attach-input accept="image/*,.pdf,.txt,.csv,.md,.json,.py,.tex" multiple hidden>
+    </label>
+    <textarea data-chat-input rows="2" placeholder="Ask a question, or attach a photo of a problem… (Enter to send, Shift+Enter for a new line)"></textarea>
+    <button class="btn btn-primary" type="submit">Ask</button>
+  </form>
+  <p class="chat-fineprint muted">
+    Attach a photo of a handwritten problem, a PDF, or a data file (up to 5 files, 5&nbsp;MB each).
+    The tutor can make mistakes; computational answers are independently re-checked with a
+    symbolic engine and badged accordingly.
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/desmos.js" defer></script>
+  <script src="/static/js/chat.js" defer></script>
+{% endblock %}

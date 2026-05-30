@@ -1,0 +1,74 @@
+{% extends "base.html" %}
+{% block title %}Account — {{ app_name }}{% endblock %}
+
+{% block content %}
+{% if error %}<div class="notice notice-bad">{{ error }}</div>{% endif %}
+
+{% if user %}
+  <div class="account-head">
+    <h1>{{ user.username }}</h1>
+    <form method="post" action="/account/logout"><button class="btn btn-sm">Sign out</button></form>
+  </div>
+  <p class="muted">Your saved chats are below. Share any of them with a read-only link.</p>
+
+  <section class="saved-chats">
+    {% if chats %}
+      {% for c in chats %}
+      <div class="saved-chat" data-chat-id="{{ c.id }}">
+        <div class="saved-chat-main">
+          <a href="/chat?subject={{ c.subject_slug }}"><strong>{{ c.title }}</strong></a>
+          <small class="muted">{{ c.subject_slug }} · updated {{ c.updated_at.strftime('%Y-%m-%d') }}</small>
+        </div>
+        <div class="saved-chat-actions">
+          {% if c.share_token %}
+            <a class="btn btn-sm btn-quiet" href="/s/{{ c.share_token }}" target="_blank">View link</a>
+            <button class="btn btn-sm" data-unshare>Stop sharing</button>
+          {% else %}
+            <button class="btn btn-sm" data-share>Share</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">No saved chats yet. <a href="/chat">Ask the tutor</a> — your conversation will be saved here.</p>
+    {% endif %}
+  </section>
+
+  <script>
+    document.addEventListener('click', function (e) {
+      var row = e.target.closest('[data-chat-id]');
+      if (!row) return;
+      var id = row.getAttribute('data-chat-id');
+      if (e.target.matches('[data-share]')) {
+        fetch('/api/chats/' + id + '/share', { method: 'POST' })
+          .then(function (r) { return r.json(); })
+          .then(function () { location.reload(); });
+      } else if (e.target.matches('[data-unshare]')) {
+        fetch('/api/chats/' + id + '/unshare', { method: 'POST' })
+          .then(function () { location.reload(); });
+      }
+    });
+  </script>
+
+{% else %}
+  <h1>Sign in</h1>
+  <p class="muted">Accounts use a username and password only — no email. They let you save and
+     share chats. You never need one to use the tutor or the forum.</p>
+
+  <div class="auth-grid">
+    <form class="card form-narrow" method="post" action="/account/login">
+      <h2>Sign in</h2>
+      <div class="field"><label for="li-u">Username</label><input id="li-u" type="text" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="li-p">Password</label><input id="li-p" type="password" name="password" autocomplete="current-password" required></div>
+      <button class="btn btn-primary" type="submit">Sign in</button>
+    </form>
+
+    <form class="card form-narrow" method="post" action="/account/register">
+      <h2>Create account</h2>
+      <div class="field"><label for="r-u">Username</label><input id="r-u" type="text" name="username" autocomplete="username" required></div>
+      <div class="field"><label for="r-p">Password</label><input id="r-p" type="password" name="password" autocomplete="new-password" required></div>
+      <button class="btn" type="submit">Create account</button>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

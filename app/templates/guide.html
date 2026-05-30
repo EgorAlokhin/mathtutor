@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ guide.title }} — {{ subject.name }} — {{ app_name }}{% endblock %}
+{% block description %}{{ guide.summary }}{% endblock %}
+
+{% block head_extra %}
+  <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey={{ desmos_api_key }}"></script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb">
+  <a href="/">Home</a> <span aria-hidden="true">/</span>
+  <a href="/learn/{{ subject.slug }}">{{ subject.name }}</a> <span aria-hidden="true">/</span>
+  <span>{{ guide.title }}</span>
+</nav>
+
+<article class="guide">
+  <header class="guide-head">
+    <h1>{{ guide.title }}</h1>
+    {% if guide.summary %}<p class="lede">{{ guide.summary }}</p>{% endif %}
+    <a class="btn btn-sm btn-primary" href="/chat?subject={{ subject.slug }}{% if topic %}&amp;topic={{ topic.slug }}{% endif %}">Ask the tutor about this</a>
+  </header>
+
+  <div class="prose guide-body">
+    {{ guide.html|safe }}
+  </div>
+
+  <footer class="guide-foot">
+    <p class="muted">Want to go deeper or check your understanding?
+      <a href="/chat?subject={{ subject.slug }}{% if topic %}&amp;topic={{ topic.slug }}{% endif %}">Ask the tutor</a>.</p>
+  </footer>
+</article>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/desmos.js" defer></script>
+{% endblock %}

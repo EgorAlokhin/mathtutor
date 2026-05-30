@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Forum — {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="account-head">
+  <h1>Community forum</h1>
+  <a class="btn btn-primary" href="/forum/new">Ask a question</a>
+</div>
+<p class="muted">Ask and answer questions. No account needed to post. Search is full-text across every question.</p>
+
+<form class="forum-search" method="get" action="/forum" role="search">
+  <input type="search" name="q" value="{{ q }}" placeholder="Search questions and answers…" aria-label="Search the forum">
+  <button class="btn" type="submit">Search</button>
+</form>
+
+{% if q %}<p class="muted">{{ posts|length }} result(s) for “{{ q }}”. <a href="/forum">Clear</a></p>{% endif %}
+
+<div class="forum-list">
+  {% for p in posts %}
+  <a class="forum-item" href="/forum/{{ p.id }}">
+    <div>
+      <strong>{{ p.title }}</strong>
+      <small class="muted">{{ p.subject_slug }} · by {{ p.author_name }} · {{ p.created_at.strftime('%Y-%m-%d') }}</small>
+    </div>
+    <span class="badge">{{ p.replies|length }} repl{{ 'y' if p.replies|length == 1 else 'ies' }}</span>
+  </a>
+  {% else %}
+  <p class="muted">{% if q %}No matching questions.{% else %}No questions yet — be the first to <a href="/forum/new">ask one</a>.{% endif %}</p>
+  {% endfor %}
+</div>
+{% endblock %}

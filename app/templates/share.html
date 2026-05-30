@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block title %}{{ chat.title }} — shared — {{ app_name }}{% endblock %}
+
+{% block head_extra %}
+  <script src="https://www.desmos.com/api/v1.12/calculator.js?apiKey={{ desmos_api_key }}"></script>
+{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb"><span>Shared chat (read-only)</span></nav>
+<div class="account-head">
+  <h1>{{ chat.title }}</h1>
+  <a class="btn btn-sm btn-primary" href="/chat?subject={{ chat.subject_slug }}">Ask your own</a>
+</div>
+<p class="muted">A read-only copy of a {{ chat.subject_slug }} conversation, shared by its author.</p>
+
+<div class="chat-log static">
+  {% for m in chat.messages %}
+  <div class="msg msg-{{ m.role }}">
+    <div class="msg-meta">{{ 'You' if m.role == 'user' else 'Tutor' }}
+      {% if m.model %}<span class="badge badge-model">{{ m.model }}</span>{% endif %}
+    </div>
+    <div class="msg-body">
+      {% if m.role == 'assistant' %}{{ render_answer(m.content) }}{% else %}{{ m.content }}{% endif %}
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="share-tools card">
+  <strong>Share this explanation</strong>
+  <div class="share-actions">
+    <button class="btn btn-sm" data-copy>Copy link</button>
+    <a class="btn btn-sm" id="share-email">Email</a>
+    <a class="btn btn-sm" id="share-sms">Text</a>
+  </div>
+</div>
+
+<script>
+  (function () {
+    var url = location.href;
+    var subj = encodeURIComponent('A math explanation from {{ app_name }}');
+    var body = encodeURIComponent('I thought this explanation might help:\n' + url);
+    document.getElementById('share-email').href = 'mailto:?subject=' + subj + '&body=' + body;
+    document.getElementById('share-sms').href = 'sms:?&body=' + body;
+    document.querySelector('[data-copy]').addEventListener('click', function (e) {
+      navigator.clipboard.writeText(url).then(function () { e.target.textContent = 'Copied'; });
+    });
+  })();
+</script>
+{% endblock %}
+
+{% block scripts %}
+  <script src="/static/js/desmos.js" defer></script>
+{% endblock %}

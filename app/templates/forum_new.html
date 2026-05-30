@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Ask a question — {{ app_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb"><a href="/forum">Forum</a> <span aria-hidden="true">/</span> <span>Ask</span></nav>
+<h1>Ask a question</h1>
+<p class="muted">No account required. You can use LaTeX with <code>$…$</code> for math.</p>
+
+<form class="card form-wide" method="post" action="/forum">
+  <div class="field">
+    <label for="title">Question</label>
+    <input id="title" type="text" name="title" maxlength="200" required placeholder="e.g. Why does the derivative of sin x equal cos x?">
+  </div>
+  <div class="field">
+    <label for="body">Details (optional)</label>
+    <textarea id="body" name="body" rows="6" placeholder="Add context, what you tried, where you're stuck…"></textarea>
+  </div>
+  <div class="form-row">
+    <div class="field">
+      <label for="subject">Subject</label>
+      <select id="subject" name="subject">
+        {% for s in subjects %}<option value="{{ s.slug }}">{{ s.name }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="field">
+      <label for="author">Name (optional)</label>
+      <input id="author" type="text" name="author" maxlength="40" placeholder="Anonymous">
+    </div>
+  </div>
+  <button class="btn btn-primary" type="submit">Post question</button>
+</form>
+{% endblock %}

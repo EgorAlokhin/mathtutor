@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} — {{ app_name }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb"><a href="/forum">Forum</a> <span aria-hidden="true">/</span> <span>Question</span></nav>
+
+<article class="forum-question">
+  <h1>{{ post.title }}</h1>
+  <p class="muted">{{ post.subject_slug }} · asked by {{ post.author_name }} · {{ post.created_at.strftime('%Y-%m-%d %H:%M') }}</p>
+  {% if post.body %}<div class="prose">{{ post.body }}</div>{% endif %}
+</article>
+
+<section class="answers">
+  <h2>{{ post.replies|length }} answer{{ '' if post.replies|length == 1 else 's' }}</h2>
+  {% for r in post.replies %}
+  <div class="answer">
+    <div class="prose">{{ r.body }}</div>
+    <p class="muted"><small>by {{ r.author_name }} · {{ r.created_at.strftime('%Y-%m-%d %H:%M') }}</small></p>
+  </div>
+  {% else %}
+  <p class="muted">No answers yet.</p>
+  {% endfor %}
+</section>
+
+<form class="card" method="post" action="/forum/{{ post.id }}/reply">
+  <h3>Your answer</h3>
+  <div class="field"><textarea name="body" rows="5" required placeholder="Help them understand — use $…$ for math."></textarea></div>
+  <div class="field form-narrow"><label for="a">Name (optional)</label><input id="a" type="text" name="author" maxlength="40" placeholder="Anonymous"></div>
+  <button class="btn btn-primary" type="submit">Post answer</button>
+</form>
+{% endblock %}
+
+{% block scripts %}
+<!-- Render any $…$ math the user wrote (auto-render runs in base.html). -->
+{% endblock %}

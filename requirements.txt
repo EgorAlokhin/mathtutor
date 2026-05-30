@@ -11,6 +11,9 @@ anthropic>=0.40        # Claude SDK: routing, prompt caching, streaming, web_sea
 # --- Data ---
 SQLAlchemy>=2.0        # ORM; SQLite + FTS5 for forum search
 
+# --- Content ---
+Markdown>=3.6          # render pre-made guides (math-protected, no build step)
+
 # --- Math / anti-hallucination verification ---
 sympy>=1.13            # deterministic symbolic check of model answers
 

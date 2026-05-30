@@ -21,6 +21,7 @@ class Settings(BaseSettings):
     # --- Secrets (set in .env; never commit) ---
     anthropic_api_key: str = ""
     desmos_api_key: str = ""
+    brave_api_key: str = ""        # Brave Search — grounds advanced topics; optional
     session_secret: str = "dev-insecure-secret-change-me"
 
     # --- Storage ---
@@ -42,6 +43,10 @@ class Settings(BaseSettings):
     def has_anthropic(self) -> bool:
         """True when a plausibly-real Anthropic key is configured."""
         return self.anthropic_api_key.strip().startswith("sk-ant-")
+
+    @property
+    def has_brave(self) -> bool:
+        return bool(self.brave_api_key.strip())
 
 
 settings = Settings()

@@ -12,6 +12,7 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.sessions import SessionMiddleware
 
 from app.config import settings
+from app.db import init_db
 from app.subjects.registry import registry
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -19,6 +20,7 @@ BASE_DIR = Path(__file__).resolve().parent
 
 def create_app() -> FastAPI:
     registry.discover()
+    init_db()
 
     app = FastAPI(title=settings.app_name, docs_url="/api/docs", redoc_url=None)
     app.add_middleware(
@@ -29,10 +31,12 @@ def create_app() -> FastAPI:
     )
     app.mount("/static", StaticFiles(directory=str(BASE_DIR / "static")), name="static")
 
-    # Routers (added milestone by milestone).
-    from app.routes import pages
+    # Routers. Subjects are auto-discovered, so this list grows only when a whole new
+    # feature area (not a new subject) is added.
+    from app.routes import accounts, chat, forum, pages, share
 
-    app.include_router(pages.router)
+    for module in (pages, chat, accounts, forum, share):
+        app.include_router(module.router)
 
     return app
 
