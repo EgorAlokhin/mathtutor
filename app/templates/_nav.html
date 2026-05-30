@@ -1,0 +1,40 @@
+{% set user = current_user(request) %}
+<header class="site-header">
+  <div class="container nav-inner">
+    <a class="brand" href="/">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6"></rect>
+        <path d="M5 21c4-11 7-11 9 0s5 11 9 0" fill="none" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+      <span>{{ app_name }}</span>
+    </a>
+
+    <button class="nav-toggle" type="button" aria-label="Toggle menu" aria-expanded="false" data-nav-toggle>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+
+    <nav class="nav-menu" data-nav-menu aria-label="Primary">
+      <div class="nav-dropdown" data-dropdown>
+        <button class="nav-link dropdown-btn" type="button" aria-expanded="false" data-dropdown-btn>
+          Subjects
+          <svg class="caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+        </button>
+        <div class="dropdown-panel" data-dropdown-panel>
+          {% for s in get_subjects() %}
+            <a href="/learn/{{ s.slug }}">{{ s.name }}<small>{{ s.tagline }}</small></a>
+          {% endfor %}
+        </div>
+      </div>
+      <a class="nav-link" href="/chat">Tutor</a>
+      <a class="nav-link" href="/forum">Forum</a>
+      {% if user %}
+        <a class="nav-link" href="/account">{{ user.username }}</a>
+      {% else %}
+        <a class="nav-link" href="/account">Account</a>
+      {% endif %}
+      <button class="theme-toggle" type="button" aria-label="Switch color theme" data-theme-toggle>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M5 12H3M21 12h-2M6 6l1.5 1.5M16.5 16.5L18 18M18 6l-1.5 1.5M7.5 16.5L6 18" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="3.5" stroke-width="1.6" fill="none"/></svg>
+      </button>
+    </nav>
+  </div>
+</header>

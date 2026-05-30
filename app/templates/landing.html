@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}{{ app_name }} — understand mathematics{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Understand the math, not just the rules.</h1>
+  <p class="lede">
+    A tutor that explains <em>why</em> things are true — with proofs where they matter,
+    worked examples, real-world applications, and interactive graphs. It picks the right
+    model for the difficulty of your question, and it will tell you when it isn't sure
+    rather than make something up.
+  </p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/chat">Ask the tutor</a>
+    <a class="btn" href="/learn/math">Browse mathematics</a>
+  </div>
+  <p class="hero-note">No account needed. Ask as many questions as you like.</p>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Matched to the difficulty</h3>
+    <p>Simple arithmetic, intermediate statistics, or graduate-level analysis — each
+       question is routed to an appropriately capable model, so answers stay fast and sound.</p>
+  </div>
+  <div class="feature">
+    <h3>Honest about uncertainty</h3>
+    <p>Computational answers are cross-checked with a symbolic engine, advanced topics are
+       checked against sources, and the tutor declines rather than guess when it isn't sure.</p>
+  </div>
+  <div class="feature">
+    <h3>See it, don't just read it</h3>
+    <p>Interactive Desmos graphs, 3D surfaces, and matrix tools sit alongside the
+       explanations, so abstract ideas become things you can move and explore.</p>
+  </div>
+</section>
+
+<section class="subjects">
+  <div class="section-head">
+    <h2>Subjects</h2>
+    <p>More subjects (physics, chemistry, computer science, economics, finance) plug into the
+       same engine.</p>
+  </div>
+  <div class="card-grid">
+    {% for s in subjects %}
+    <a class="card subject-card" href="/learn/{{ s.slug }}">
+      <svg class="subject-icon" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="{{ s.icon_path }}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <h3>{{ s.name }}</h3>
+      <p class="muted">{{ s.tagline }}</p>
+    </a>
+    {% endfor %}
+    <div class="card subject-card card-muted">
+      <svg class="subject-icon" viewBox="0 0 28 28" aria-hidden="true">
+        <path d="M14 5v18M5 14h18" fill="none" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <h3>More soon</h3>
+      <p class="muted">Built to expand.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

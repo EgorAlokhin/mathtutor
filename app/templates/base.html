@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ app_name }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}Understand mathematics from arithmetic to analysis, with clear explanations, honest proofs, and interactive visualizations.{% endblock %}">
+  <link rel="icon" href="/static/img/favicon.svg">
+  <link rel="stylesheet" href="/static/css/main.css">
+  <!-- KaTeX for math typesetting (no server LaTeX needed) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <!-- Set theme before paint to avoid a flash -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme');
+        if (t) document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+    window.KATEX_DELIMS = [
+      { left: '$$', right: '$$', display: true },
+      { left: '\\[', right: '\\]', display: true },
+      { left: '$', right: '$', display: false },
+      { left: '\\(', right: '\\)', display: false }
+    ];
+  </script>
+  {% block head_extra %}{% endblock %}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include "_nav.html" %}
+  <main id="main" class="container">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>{{ app_name }} — learn mathematics by understanding it.</span>
+      <nav class="footer-links">
+        <a href="/">Home</a>
+        <a href="/forum">Forum</a>
+        <a href="/account">Account</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="/static/js/theme.js" defer></script>
+  <script src="/static/js/nav.js" defer></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+          onload="renderMathInElement(document.body, { delimiters: window.KATEX_DELIMS, throwOnError: false });"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

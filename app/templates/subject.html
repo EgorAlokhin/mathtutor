@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}{{ subject.name }} — {{ app_name }}{% endblock %}
+{% block description %}{{ subject.description }}{% endblock %}
+
+{% block content %}
+<nav class="breadcrumb" aria-label="Breadcrumb">
+  <a href="/">Home</a> <span aria-hidden="true">/</span> <span>{{ subject.name }}</span>
+</nav>
+
+<header class="subject-header">
+  <svg class="subject-icon lg" viewBox="0 0 28 28" aria-hidden="true">
+    <path d="{{ subject.icon_path }}" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <div>
+    <h1>{{ subject.name }}</h1>
+    <p class="lede">{{ subject.description }}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="/chat?subject={{ subject.slug }}">Ask the tutor</a>
+    </div>
+  </div>
+</header>
+
+{% set level_names = {"intro": "Getting started", "core": "Core topics", "advanced": "Advanced"} %}
+{% for level, topics in subject.topics_by_level().items() %}
+<section class="topic-group">
+  <h2>{{ level_names.get(level, level|capitalize) }}</h2>
+  <div class="topic-list">
+    {% for t in topics %}
+    <div class="topic">
+      <div class="topic-main">
+        <h3>{{ t.name }}</h3>
+        <p class="muted">{{ t.blurb }}</p>
+      </div>
+      <div class="topic-actions">
+        {% if t.guide %}
+          <a class="btn btn-sm" href="/learn/{{ subject.slug }}/guide/{{ t.guide }}">Guide</a>
+        {% endif %}
+        <a class="btn btn-sm btn-quiet" href="/chat?subject={{ subject.slug }}&amp;topic={{ t.slug }}">Ask</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endblock %}

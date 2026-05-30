@@ -1,0 +1,23 @@
+# --- Web framework (server-rendered, no build step) ---
+fastapi>=0.115
+uvicorn>=0.34          # plain ASGI server (no uvloop/httptools build on Python 3.14)
+python-multipart>=0.0.9  # form parsing for login/signup
+itsdangerous>=2.2      # signed session cookies (Starlette SessionMiddleware)
+jinja2>=3.1
+
+# --- LLM ---
+anthropic>=0.40        # Claude SDK: routing, prompt caching, streaming, web_search tool
+
+# --- Data ---
+SQLAlchemy>=2.0        # ORM; SQLite + FTS5 for forum search
+
+# --- Math / anti-hallucination verification ---
+sympy>=1.13            # deterministic symbolic check of model answers
+
+# --- Config ---
+pydantic-settings>=2.5
+python-dotenv>=1.0
+
+# --- Plots (already present system-wide; listed for completeness) ---
+matplotlib>=3.9
+numpy>=2.0
